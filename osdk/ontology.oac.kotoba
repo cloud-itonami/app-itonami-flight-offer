@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-flight-offer
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.flightoffer.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-flight-offer")
+  (:iri-base "https://itonami.cloud/ns/flight-offer#")
+
+  (class :flight-offer/FareOffer
+    (:extends [:kotoba/Resource])
+    (:implements [:flight-offer/DomainGovernedArtifact])
+    (:primary-key :flight-offer/entityId)
+    (:required [:flight-offer/entityId :flight-offer/originCode :flight-offer/destinationCode :flight-offer/providerName :flight-offer/fareAmount :flight-offer/fareCurrency :flight-offer/departureDate])
+    (:invariant "A FareOfferRecord must carry a valid IATA origin and destination code pair, a non-negative fareAmount, and an observedAt timestamp that is n")
+    (:meaning "Immutable observation record"))
+
+  (class :flight-offer/RouteWatch
+    (:extends [:kotoba/Resource])
+    (:implements [:flight-offer/DomainGovernedArtifact])
+    (:primary-key :flight-offer/entityId)
+    (:required [:flight-offer/entityId :flight-offer/watcherDid :flight-offer/originCode :flight-offer/destinationCode :flight-offer/targetDate :flight-offer/priceThreshold :flight-offer/thresholdCurrency])
+    (:invariant "A WatchThreshold must define a single priceThreshold with a matching thresholdCurrency, and the threshold must be a positive finite number.")
+    (:meaning "Price boundary constraint"))
+
+  (class :flight-offer/PriceAlert
+    (:extends [:kotoba/Resource])
+    (:implements [:flight-offer/DomainGovernedArtifact])
+    (:primary-key :flight-offer/entityId)
+    (:required [:flight-offer/entityId :flight-offer/alertedAt :flight-offer/triggeredFareAmount :flight-offer/triggeredCurrency :flight-offer/isBelowThreshold :flight-offer/providerName])
+    (:invariant "An AlertTrigger must reference exactly one RouteWatch and one triggering FareOffer, with triggeredFareAmount within 10% of the watch's price")
+    (:meaning "Threshold crossing event"))
+
+  (class :flight-offer/FareProvider
+    (:extends [:kotoba/Resource])
+    (:implements [:flight-offer/DomainGovernedArtifact])
+    (:primary-key :flight-offer/entityId)
+    (:required [:flight-offer/entityId :flight-offer/providerName :flight-offer/providerUrl :flight-offer/isActive :flight-offer/lastSyncedAt :flight-offer/supportedRegions])
+    (:invariant "A ProviderIdentity must have a unique providerName, a valid providerUrl, and isActive must be explicitly set at registration time.")
+    (:meaning "Data source attestation"))
+
+  (class :flight-offer/RouteSegment
+    (:extends [:kotoba/Resource])
+    (:implements [:flight-offer/DomainGovernedArtifact])
+    (:primary-key :flight-offer/entityId)
+    (:required [:flight-offer/entityId :flight-offer/originCode :flight-offer/destinationCode :flight-offer/routeName :flight-offer/isPopular :flight-offer/averageFare :flight-offer/averageCurrency])
+    (:invariant "A RouteCanonicalization must enforce that the combination of originCode and destinationCode is unique across all RouteSegment records.")
+    (:meaning "Deduplication key"))
+
+  (class :flight-offer/WatchSubscription
+    (:extends [:kotoba/Resource])
+    (:implements [:flight-offer/DomainGovernedArtifact])
+    (:primary-key :flight-offer/entityId)
+    (:required [:flight-offer/entityId :flight-offer/watcherDid :flight-offer/subscriptionName :flight-offer/isActive :flight-offer/notificationChannel])
+    (:invariant "A SubscriptionEnvelope must contain at least one RouteWatch and must share the same watcherDid across all contained watches.")
+    (:meaning "Batch watch grouping"))
+
+  (relation :flight-offer/hasFareOffer
+    (:from :flight-offer/RouteSegment)
+    (:to :flight-offer/FareOffer)
+    (:foreign-key :flight-offer/entityId))
+
+  (relation :flight-offer/monitorsRoute
+    (:from :flight-offer/RouteWatch)
+    (:to :flight-offer/RouteSegment)
+    (:foreign-key :flight-offer/entityId))
+
+  (relation :flight-offer/triggersAlert
+    (:from :flight-offer/RouteWatch)
+    (:to :flight-offer/PriceAlert)
+    (:foreign-key :flight-offer/entityId))
+
+  (relation :flight-offer/suppliesFrom
+    (:from :flight-offer/FareOffer)
+    (:to :flight-offer/FareProvider)
+    (:foreign-key :flight-offer/entityId))
+
+  (relation :flight-offer/containsWatch
+    (:from :flight-offer/WatchSubscription)
+    (:to :flight-offer/RouteWatch)
+    (:foreign-key :flight-offer/entityId))
+
+  (action :flight-offer/record-fare-offer
+    (:target :flight-offer/FareOffer)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Ingest a new fare offer record from a provider observation, validating origin/destination codes and fare amount bounds."))
+
+  (action :flight-offer/create-route-watch
+    (:target :flight-offer/RouteWatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new DID-keyed route watch with origin, destination, target date, and price threshold for fare monitoring."))
+
+  (action :flight-offer/deactivate-watch
+    (:target :flight-offer/RouteWatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Set the isActive flag to false on a route watch, stopping further alert generation for that subscription."))
+
+  (action :flight-offer/emit-price-alert
+    (:target :flight-offer/PriceAlert)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Generate a price alert when the cheapest observed fare for a watched route crosses the configured threshold."))
+
+  (action :flight-offer/register-fare-provider
+    (:target :flight-offer/FareProvider)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new fare data provider with endpoint URL, supported regions, and initial active status."))
+
+  (action :flight-offer/sync-provider-data
+    (:target :flight-offer/FareProvider)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Trigger a data synchronization from the provider, updating the lastSyncedAt timestamp and ingesting new fare offers."))
+
+)
