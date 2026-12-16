@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deactivateWatch {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,6 +53,12 @@ export namespace deactivateWatch {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     originCode: {
       displayName: 'OriginCode';
       multiplicity: false;
@@ -58,6 +70,12 @@ export namespace deactivateWatch {
       multiplicity: false;
       nullable: true;
       type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     targetDate: {
       displayName: 'TargetDate';
@@ -92,9 +110,11 @@ export namespace deactivateWatch {
   };
 
   /**
-   * Set the isActive flag to false on a route watch, stopping further alert generation for that subscription.
+   * Deactivates an active route watch, preventing further price alerts from being emitted.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly destinationCode: ActionParam.PrimitiveType<'string'>;
@@ -107,9 +127,13 @@ export namespace deactivateWatch {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly originCode: ActionParam.PrimitiveType<'string'>;
 
     readonly priceThreshold?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly targetDate?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace deactivateWatch {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Set the isActive flag to false on a route watch, stopping further alert generation for that subscription.
+     * Deactivates an active route watch, preventing further price alerts from being emitted.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deactivateWatch.Params,
@@ -140,20 +164,23 @@ export namespace deactivateWatch {
 }
 
 /**
- * Set the isActive flag to false on a route watch, stopping further alert generation for that subscription.
+ * Deactivates an active route watch, preventing further price alerts from being emitted.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} destinationCode
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} originCode
  * @param {ActionParam.PrimitiveType<"double">} [priceThreshold]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [targetDate]
  * @param {ActionParam.PrimitiveType<"string">} [thresholdCurrency]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -163,7 +190,7 @@ export namespace deactivateWatch {
 export interface deactivateWatch extends ActionDefinition<deactivateWatch.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deactivateWatch';
-    description: 'Set the isActive flag to false on a route watch, stopping further alert generation for that subscription.';
+    description: 'Deactivates an active route watch, preventing further price alerts from being emitted.';
     displayName: 'Deactivate Watch';
     modifiedEntities: {
       RouteWatch: {

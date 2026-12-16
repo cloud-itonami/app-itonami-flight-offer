@@ -3,8 +3,30 @@ export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.flightoffer" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiFlightOffer" as const;
 export const ONTOLOGY_DISPLAY_NAME = "Flight Fare Aggregation Ontology" as const;
-export const ONTOLOGY_SUMMARY = "A Palantir Foundry ontology for recording flight fare offers observed from providers, DID-keyed route watches, and threshold-crossing alerts — with no booking or payment liability." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_SUMMARY = "A Palantir Foundry ontology for recording flight fare offers observed from providers, managing DID-keyed route watches, and emitting price alerts when cheapest fares cross configured thresholds." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "flightOfferToRepositoryAnchor",
+    "fromObject": "FareOffer",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "flightOfferToCanonicalParent",
+    "fromObject": "FareOffer",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 5 as const;
 export const SDK_PACKAGE_NAME = "@itonami/flight-offer-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -18,9 +40,9 @@ export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
   "FareOffer": "entityId",
+  "FareProvider": "entityId",
   "RouteWatch": "entityId",
   "PriceAlert": "entityId",
-  "FareProvider": "entityId",
   "RouteSegment": "entityId",
   "WatchSubscription": "entityId"
 } as const;
@@ -29,11 +51,11 @@ export const ACTION_BINDINGS = {
     "objectType": "FareOffer",
     "primaryKey": "entityId"
   },
-  "create-route-watch": {
-    "objectType": "RouteWatch",
+  "register-fare-provider": {
+    "objectType": "FareProvider",
     "primaryKey": "entityId"
   },
-  "deactivate-watch": {
+  "create-route-watch": {
     "objectType": "RouteWatch",
     "primaryKey": "entityId"
   },
@@ -41,8 +63,8 @@ export const ACTION_BINDINGS = {
     "objectType": "PriceAlert",
     "primaryKey": "entityId"
   },
-  "register-fare-provider": {
-    "objectType": "FareProvider",
+  "deactivate-watch": {
+    "objectType": "RouteWatch",
     "primaryKey": "entityId"
   },
   "sync-provider-data": {

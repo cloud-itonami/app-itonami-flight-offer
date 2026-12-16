@@ -2,7 +2,7 @@
   "actionTypes": {
     "create-route-watch": {
       "apiName": "create-route-watch",
-      "description": "Create a new DID-keyed route watch with origin, destination, target date, and price threshold for fare monitoring.",
+      "description": "Creates a new DID-keyed route watch with origin, destination, target date, and price threshold.",
       "displayName": "Create Route Watch",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -109,6 +118,15 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "originCode": {
           "dataType": {
             "type": "string"
@@ -124,6 +142,15 @@
           },
           "description": "",
           "displayName": "PriceThreshold",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -178,7 +205,7 @@
     },
     "deactivate-watch": {
       "apiName": "deactivate-watch",
-      "description": "Set the isActive flag to false on a route watch, stopping further alert generation for that subscription.",
+      "description": "Deactivates an active route watch, preventing further price alerts from being emitted.",
       "displayName": "Deactivate Watch",
       "operations": [
         {
@@ -187,6 +214,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -285,6 +321,15 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "originCode": {
           "dataType": {
             "type": "string"
@@ -300,6 +345,15 @@
           },
           "description": "",
           "displayName": "PriceThreshold",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -354,7 +408,7 @@
     },
     "emit-price-alert": {
       "apiName": "emit-price-alert",
-      "description": "Generate a price alert when the cheapest observed fare for a watched route crosses the configured threshold.",
+      "description": "Emits a price alert when a fare offer crosses a route watch's configured price threshold.",
       "displayName": "Emit Price Alert",
       "operations": [
         {
@@ -370,6 +424,15 @@
           "description": "",
           "displayName": "AlertedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -426,6 +489,15 @@
             }
           }
         },
+        "fareAmount": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "FareAmount",
+          "required": false,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -461,40 +533,49 @@
             }
           }
         },
-        "isBelowThreshold": {
+        "isAcknowledged": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsBelowThreshold",
+          "displayName": "IsAcknowledged",
           "required": false,
           "typeClasses": []
         },
-        "providerName": {
+        "offerId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProviderName",
-          "required": false,
-          "typeClasses": []
-        },
-        "triggeredCurrency": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TriggeredCurrency",
+          "displayName": "OfferId",
           "required": true,
           "typeClasses": []
         },
-        "triggeredFareAmount": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "thresholdDelta": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "TriggeredFareAmount",
-          "required": true,
+          "displayName": "ThresholdDelta",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -514,6 +595,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "watchId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "WatchId",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.emit-price-alert",
@@ -521,7 +611,7 @@
     },
     "record-fare-offer": {
       "apiName": "record-fare-offer",
-      "description": "Ingest a new fare offer record from a provider observation, validating origin/destination codes and fare amount bounds.",
+      "description": "Records a new fare offer observed from a provider, validating the route codes and fare amount against the provider's registration.",
       "displayName": "Record Fare Offer",
       "operations": [
         {
@@ -530,6 +620,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -537,6 +636,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "currencyCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CurrencyCode",
+          "required": false,
           "typeClasses": []
         },
         "departureDate": {
@@ -611,15 +719,6 @@
           "required": false,
           "typeClasses": []
         },
-        "fareCurrency": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FareCurrency",
-          "required": false,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -655,6 +754,15 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "originCode": {
           "dataType": {
             "type": "string"
@@ -664,13 +772,22 @@
           "required": true,
           "typeClasses": []
         },
-        "providerName": {
+        "providerId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProviderName",
+          "displayName": "ProviderId",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -697,7 +814,7 @@
     },
     "register-fare-provider": {
       "apiName": "register-fare-provider",
-      "description": "Register a new fare data provider with endpoint URL, supported regions, and initial active status.",
+      "description": "Registers a new fare provider with a DID, initial sync interval, and activation status.",
       "displayName": "Register Fare Provider",
       "operations": [
         {
@@ -706,6 +823,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -813,6 +939,24 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "providerDid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProviderDid",
+          "required": true,
+          "typeClasses": []
+        },
         "providerName": {
           "dataType": {
             "type": "string"
@@ -822,21 +966,21 @@
           "required": true,
           "typeClasses": []
         },
-        "providerUrl": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProviderUrl",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
-        "supportedRegions": {
+        "syncIntervalSeconds": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "SupportedRegions",
+          "displayName": "SyncIntervalSeconds",
           "required": false,
           "typeClasses": []
         },
@@ -864,7 +1008,7 @@
     },
     "sync-provider-data": {
       "apiName": "sync-provider-data",
-      "description": "Trigger a data synchronization from the provider, updating the lastSyncedAt timestamp and ingesting new fare offers.",
+      "description": "Triggers a data synchronization from the registered fare provider, updating the lastSyncedAt timestamp.",
       "displayName": "Sync Provider Data",
       "operations": [
         {
@@ -873,6 +1017,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -980,6 +1133,24 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "providerDid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProviderDid",
+          "required": true,
+          "typeClasses": []
+        },
         "providerName": {
           "dataType": {
             "type": "string"
@@ -989,21 +1160,21 @@
           "required": true,
           "typeClasses": []
         },
-        "providerUrl": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProviderUrl",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
-        "supportedRegions": {
+        "syncIntervalSeconds": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "SupportedRegions",
+          "displayName": "SyncIntervalSeconds",
           "required": false,
           "typeClasses": []
         },
@@ -1032,117 +1203,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-flight-offer under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "FareOffer": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1151,20 +1314,47 @@
       },
       "linkTypes": [
         {
-          "apiName": "routeSegment",
+          "apiName": "provider",
           "cardinality": "ONE",
-          "displayName": "routeSegment",
+          "displayName": "provider",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RouteSegment.has-fare-offer.FareOffer",
+          "linkTypeRid": "ri.FareProvider.provider-offers.FareOffer",
+          "objectTypeApiName": "FareProvider",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "segments",
+          "cardinality": "MANY",
+          "displayName": "segments",
+          "linkTypeRid": "ri.FareOffer.offer-contains-segment.RouteSegment",
           "objectTypeApiName": "RouteSegment",
           "status": "ACTIVE"
         },
         {
-          "apiName": "providedOffers",
-          "cardinality": "MANY",
-          "displayName": "providedOffers",
-          "linkTypeRid": "ri.FareOffer.supplies-from.FareProvider",
-          "objectTypeApiName": "FareProvider",
+          "apiName": "watch",
+          "cardinality": "ONE",
+          "displayName": "watch",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.RouteWatch.watch-matches-offer.FareOffer",
+          "objectTypeApiName": "RouteWatch",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.flight-offer-to-repository-anchor.FareOffer",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.flight-offer-to-canonical-parent.FareOffer",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1172,7 +1362,7 @@
         "aliases": [],
         "apiName": "FareOffer",
         "datasources": [],
-        "description": "A single flight fare offer observed from a provider, representing public open-data pricing for a specific route and date.",
+        "description": "A single flight fare offer observed from a provider, representing a priced itinerary for a specific route and date.",
         "displayName": "Fare Offer",
         "icon": {
           "color": "#2D72D2",
@@ -1182,12 +1372,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FareOffer.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.FareOffer.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "currencyCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CurrencyCode",
+            "rid": "ri.FareOffer.currencyCode",
             "status": {
               "type": "active"
             },
@@ -1266,24 +1480,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fareCurrency": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FareCurrency",
-            "rid": "ri.FareOffer.fareCurrency",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.FareOffer.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FareOffer.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1302,12 +1516,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "providerName": {
+          "providerId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProviderName",
-            "rid": "ri.FareOffer.providerName",
+            "displayName": "ProviderId",
+            "rid": "ri.FareOffer.providerId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FareOffer.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1348,7 +1574,7 @@
     "FareProvider": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1357,11 +1583,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "supplyingProvider",
-          "cardinality": "ONE",
-          "displayName": "supplyingProvider",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FareOffer.supplies-from.FareProvider",
+          "apiName": "offers",
+          "cardinality": "MANY",
+          "displayName": "offers",
+          "linkTypeRid": "ri.FareProvider.provider-offers.FareOffer",
           "objectTypeApiName": "FareOffer",
           "status": "ACTIVE"
         }
@@ -1370,7 +1595,7 @@
         "aliases": [],
         "apiName": "FareProvider",
         "datasources": [],
-        "description": "A registered fare data source that supplies flight offer records to the aggregation system.",
+        "description": "A registered fare data provider (airline, OTA, or aggregator) that supplies fare offers to the system.",
         "displayName": "Fare Provider",
         "icon": {
           "color": "#2D72D2",
@@ -1380,6 +1605,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FareProvider.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1464,6 +1701,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FareProvider.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "providerDid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProviderDid",
+            "rid": "ri.FareProvider.providerDid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "providerName": {
             "dataType": {
               "type": "string"
@@ -1476,24 +1737,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "providerUrl": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProviderUrl",
-            "rid": "ri.FareProvider.providerUrl",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FareProvider.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "supportedRegions": {
+          "syncIntervalSeconds": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "SupportedRegions",
-            "rid": "ri.FareProvider.supportedRegions",
+            "displayName": "SyncIntervalSeconds",
+            "rid": "ri.FareProvider.syncIntervalSeconds",
             "status": {
               "type": "active"
             },
@@ -1534,7 +1795,7 @@
     "PriceAlert": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1543,11 +1804,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "triggeringWatch",
+          "apiName": "watch",
           "cardinality": "ONE",
-          "displayName": "triggeringWatch",
+          "displayName": "watch",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RouteWatch.triggers-alert.PriceAlert",
+          "linkTypeRid": "ri.RouteWatch.watch-triggers-alert.PriceAlert",
           "objectTypeApiName": "RouteWatch",
           "status": "ACTIVE"
         }
@@ -1556,7 +1817,7 @@
         "aliases": [],
         "apiName": "PriceAlert",
         "datasources": [],
-        "description": "An alert record generated when the cheapest observed fare for a watched route crosses the configured price threshold.",
+        "description": "An alert record emitted when a fare offer crosses a route watch's price threshold.",
         "displayName": "Price Alert",
         "icon": {
           "color": "#2D72D2",
@@ -1572,6 +1833,18 @@
             },
             "displayName": "AlertedAt",
             "rid": "ri.PriceAlert.alertedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PriceAlert.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1626,6 +1899,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "fareAmount": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "FareAmount",
+            "rid": "ri.PriceAlert.fareAmount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1638,48 +1923,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isBelowThreshold": {
+          "isAcknowledged": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsBelowThreshold",
-            "rid": "ri.PriceAlert.isBelowThreshold",
+            "displayName": "IsAcknowledged",
+            "rid": "ri.PriceAlert.isAcknowledged",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "providerName": {
+          "offerId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProviderName",
-            "rid": "ri.PriceAlert.providerName",
+            "displayName": "OfferId",
+            "rid": "ri.PriceAlert.offerId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "triggeredCurrency": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TriggeredCurrency",
-            "rid": "ri.PriceAlert.triggeredCurrency",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PriceAlert.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "triggeredFareAmount": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PriceAlert.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "thresholdDelta": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "TriggeredFareAmount",
-            "rid": "ri.PriceAlert.triggeredFareAmount",
+            "displayName": "ThresholdDelta",
+            "rid": "ri.PriceAlert.thresholdDelta",
             "status": {
               "type": "active"
             },
@@ -1709,6 +2006,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "watchId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "WatchId",
+            "rid": "ri.PriceAlert.watchId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.PriceAlert",
@@ -1720,7 +2029,7 @@
     "RouteSegment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1729,20 +2038,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "fareOffers",
-          "cardinality": "MANY",
-          "displayName": "fareOffers",
-          "linkTypeRid": "ri.RouteSegment.has-fare-offer.FareOffer",
-          "objectTypeApiName": "FareOffer",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "watchingWatches",
+          "apiName": "offer",
           "cardinality": "ONE",
-          "displayName": "watchingWatches",
+          "displayName": "offer",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RouteWatch.monitors-route.RouteSegment",
-          "objectTypeApiName": "RouteWatch",
+          "linkTypeRid": "ri.FareOffer.offer-contains-segment.RouteSegment",
+          "objectTypeApiName": "FareOffer",
           "status": "ACTIVE"
         }
       ],
@@ -1750,7 +2051,7 @@
         "aliases": [],
         "apiName": "RouteSegment",
         "datasources": [],
-        "description": "A canonical route definition connecting an origin and destination airport, used to normalize and deduplicate fare offers across providers.",
+        "description": "An individual leg of a multi-segment flight itinerary, connecting origin and destination airports.",
         "displayName": "Route Segment",
         "icon": {
           "color": "#2D72D2",
@@ -1760,24 +2061,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "averageCurrency": {
+          "arrivalTime": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "AverageCurrency",
-            "rid": "ri.RouteSegment.averageCurrency",
+            "displayName": "ArrivalTime",
+            "rid": "ri.RouteSegment.arrivalTime",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "averageFare": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "AverageFare",
-            "rid": "ri.RouteSegment.averageFare",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RouteSegment.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "carrierCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CarrierCode",
+            "rid": "ri.RouteSegment.carrierCode",
             "status": {
               "type": "active"
             },
@@ -1790,6 +2103,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.RouteSegment.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "departureTime": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DepartureTime",
+            "rid": "ri.RouteSegment.departureTime",
             "status": {
               "type": "active"
             },
@@ -1856,12 +2181,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPopular": {
+          "isDirect": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPopular",
-            "rid": "ri.RouteSegment.isPopular",
+            "displayName": "IsDirect",
+            "rid": "ri.RouteSegment.isDirect",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RouteSegment.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1880,12 +2217,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "routeName": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RouteName",
-            "rid": "ri.RouteSegment.routeName",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RouteSegment.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1926,7 +2263,7 @@
     "RouteWatch": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1935,28 +2272,28 @@
       },
       "linkTypes": [
         {
-          "apiName": "watchedRoutes",
+          "apiName": "alerts",
           "cardinality": "MANY",
-          "displayName": "watchedRoutes",
-          "linkTypeRid": "ri.RouteWatch.monitors-route.RouteSegment",
-          "objectTypeApiName": "RouteSegment",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "generatedAlerts",
-          "cardinality": "MANY",
-          "displayName": "generatedAlerts",
-          "linkTypeRid": "ri.RouteWatch.triggers-alert.PriceAlert",
+          "displayName": "alerts",
+          "linkTypeRid": "ri.RouteWatch.watch-triggers-alert.PriceAlert",
           "objectTypeApiName": "PriceAlert",
           "status": "ACTIVE"
         },
         {
-          "apiName": "parentSubscription",
+          "apiName": "subscription",
           "cardinality": "ONE",
-          "displayName": "parentSubscription",
+          "displayName": "subscription",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.WatchSubscription.contains-watch.RouteWatch",
+          "linkTypeRid": "ri.WatchSubscription.subscription-manages-watch.RouteWatch",
           "objectTypeApiName": "WatchSubscription",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "matchingOffers",
+          "cardinality": "MANY",
+          "displayName": "matchingOffers",
+          "linkTypeRid": "ri.RouteWatch.watch-matches-offer.FareOffer",
+          "objectTypeApiName": "FareOffer",
           "status": "ACTIVE"
         }
       ],
@@ -1974,6 +2311,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RouteWatch.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2046,6 +2395,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RouteWatch.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "originCode": {
             "dataType": {
               "type": "string"
@@ -2064,6 +2425,18 @@
             },
             "displayName": "PriceThreshold",
             "rid": "ri.RouteWatch.priceThreshold",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RouteWatch.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2140,7 +2513,7 @@
     "WatchSubscription": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2149,10 +2522,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "containedWatches",
+          "apiName": "watches",
           "cardinality": "MANY",
-          "displayName": "containedWatches",
-          "linkTypeRid": "ri.WatchSubscription.contains-watch.RouteWatch",
+          "displayName": "watches",
+          "linkTypeRid": "ri.WatchSubscription.subscription-manages-watch.RouteWatch",
           "objectTypeApiName": "RouteWatch",
           "status": "ACTIVE"
         }
@@ -2161,7 +2534,7 @@
         "aliases": [],
         "apiName": "WatchSubscription",
         "datasources": [],
-        "description": "A subscription envelope that groups multiple route watches under a single watcher identity, enabling batch management and notification routing.",
+        "description": "A subscription record linking a watcher's DID to one or more active route watches, managing notification preferences.",
         "displayName": "Watch Subscription",
         "icon": {
           "color": "#2D72D2",
@@ -2171,6 +2544,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WatchSubscription.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2243,6 +2628,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "maxWatches": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "MaxWatches",
+            "rid": "ri.WatchSubscription.maxWatches",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "notificationChannel": {
             "dataType": {
               "type": "string"
@@ -2255,12 +2652,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "subscriptionName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SubscriptionName",
-            "rid": "ri.WatchSubscription.subscriptionName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WatchSubscription.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WatchSubscription.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "subscribedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SubscribedAt",
+            "rid": "ri.WatchSubscription.subscribedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "subscriberDid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SubscriberDid",
+            "rid": "ri.WatchSubscription.subscriberDid",
             "status": {
               "type": "active"
             },
@@ -2290,18 +2723,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "watcherDid": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "WatcherDid",
-            "rid": "ri.WatchSubscription.watcherDid",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.WatchSubscription",
@@ -2309,54 +2730,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "flightOfferGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "flightOfferGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.flight-offer-to-repository-anchor.FareOffer",
+          "objectTypeApiName": "FareOffer",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "flightOfferDomainItems",
+          "cardinality": "MANY",
+          "displayName": "flightOfferDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.flight-offer-to-canonical-parent.FareOffer",
+          "objectTypeApiName": "FareOffer",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiFlightOffer",
-    "description": "A Palantir Foundry ontology for recording flight fare offers observed from providers, DID-keyed route watches, and threshold-crossing alerts — with no booking or payment liability.",
+    "description": "A Palantir Foundry ontology for recording flight fare offers observed from providers, managing DID-keyed route watches, and emitting price alerts when cheapest fares cross configured thresholds.",
     "displayName": "Flight Fare Aggregation Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-flight-offer-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -17,23 +17,33 @@ import type {
 
 export namespace WatchSubscription {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
+    | 'maxWatches'
     | 'notificationChannel'
-    | 'subscriptionName'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'subscribedAt'
+    | 'subscriberDid'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'watcherDid';
+    | 'validationDigest';
 
   export interface Links {
-    readonly containedWatches: RouteWatch.ObjectSet;
+    readonly watches: RouteWatch.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,15 +83,39 @@ export namespace WatchSubscription {
     /**
      *   property status: active
      *
+     *   display name: 'MaxWatches'
+     */
+    readonly maxWatches: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'NotificationChannel'
      */
     readonly notificationChannel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubscriptionName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly subscriptionName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SubscribedAt'
+     */
+    readonly subscribedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SubscriberDid'
+     */
+    readonly subscriberDid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,12 +128,6 @@ export namespace WatchSubscription {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WatcherDid'
-     */
-    readonly watcherDid: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,7 +158,7 @@ export interface WatchSubscription extends $ObjectTypeDefinition {
     strictProps: WatchSubscription.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WatchSubscription';
-    description: 'A subscription envelope that groups multiple route watches under a single watcher identity, enabling batch management and notification routing.';
+    description: "A subscription record linking a watcher's DID to one or more active route watches, managing notification preferences.";
     displayName: 'Watch Subscription';
     icon: {
       type: 'blueprint';
@@ -139,18 +167,24 @@ export interface WatchSubscription extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      containedWatches: $ObjectMetadata.Link<RouteWatch, true>;
+      watches: $ObjectMetadata.Link<RouteWatch, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,15 +224,39 @@ export interface WatchSubscription extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'MaxWatches'
+       */
+      maxWatches: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'NotificationChannel'
        */
       notificationChannel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubscriptionName'
+       *   display name: 'OntologyVerificationState'
        */
-      subscriptionName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SubscribedAt'
+       */
+      subscribedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SubscriberDid'
+       */
+      subscriberDid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,12 +269,6 @@ export interface WatchSubscription extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WatcherDid'
-       */
-      watcherDid: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.WatchSubscription';
     status: 'ACTIVE';

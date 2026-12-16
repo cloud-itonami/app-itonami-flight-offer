@@ -18,20 +18,24 @@ import type {
 export namespace PriceAlert {
   export type PropertyKeys =
     | 'alertedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'fareAmount'
     | 'governanceStatus'
-    | 'isBelowThreshold'
-    | 'providerName'
-    | 'triggeredCurrency'
-    | 'triggeredFareAmount'
+    | 'isAcknowledged'
+    | 'offerId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'thresholdDelta'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'watchId';
 
   export interface Links {
-    readonly triggeringWatch: $SingleLinkAccessor<RouteWatch>;
+    readonly watch: $SingleLinkAccessor<RouteWatch>;
   }
 
   export interface Props {
@@ -41,6 +45,12 @@ export namespace PriceAlert {
      *   display name: 'AlertedAt'
      */
     readonly alertedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +78,45 @@ export namespace PriceAlert {
     /**
      *   property status: active
      *
+     *   display name: 'FareAmount'
+     */
+    readonly fareAmount: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsBelowThreshold'
+     *   display name: 'IsAcknowledged'
      */
-    readonly isBelowThreshold: $PropType['boolean'] | undefined;
+    readonly isAcknowledged: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProviderName'
+     *   display name: 'OfferId'
      */
-    readonly providerName: $PropType['string'] | undefined;
+    readonly offerId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TriggeredCurrency'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly triggeredCurrency: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TriggeredFareAmount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly triggeredFareAmount: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ThresholdDelta'
+     */
+    readonly thresholdDelta: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -107,6 +129,12 @@ export namespace PriceAlert {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WatchId'
+     */
+    readonly watchId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +165,7 @@ export interface PriceAlert extends $ObjectTypeDefinition {
     strictProps: PriceAlert.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PriceAlert';
-    description: 'An alert record generated when the cheapest observed fare for a watched route crosses the configured price threshold.';
+    description: "An alert record emitted when a fare offer crosses a route watch's price threshold.";
     displayName: 'Price Alert';
     icon: {
       type: 'blueprint';
@@ -146,13 +174,13 @@ export interface PriceAlert extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      triggeringWatch: $ObjectMetadata.Link<RouteWatch, false>;
+      watch: $ObjectMetadata.Link<RouteWatch, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,6 +192,12 @@ export interface PriceAlert extends $ObjectTypeDefinition {
        *   display name: 'AlertedAt'
        */
       alertedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +225,45 @@ export interface PriceAlert extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FareAmount'
+       */
+      fareAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsBelowThreshold'
+       *   display name: 'IsAcknowledged'
        */
-      isBelowThreshold: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isAcknowledged: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProviderName'
+       *   display name: 'OfferId'
        */
-      providerName: $PropertyDef<'string', 'nullable', 'single'>;
+      offerId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TriggeredCurrency'
+       *   display name: 'OntologyVerificationState'
        */
-      triggeredCurrency: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TriggeredFareAmount'
+       *   display name: 'RepositoryAnchorId'
        */
-      triggeredFareAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ThresholdDelta'
+       */
+      thresholdDelta: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,6 +276,12 @@ export interface PriceAlert extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WatchId'
+       */
+      watchId: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.PriceAlert';
     status: 'ACTIVE';

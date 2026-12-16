@@ -17,6 +17,7 @@ import type {
 
 export namespace FareProvider {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -24,17 +25,25 @@ export namespace FareProvider {
     | 'governanceStatus'
     | 'isActive'
     | 'lastSyncedAt'
+    | 'ontologyVerificationState'
+    | 'providerDid'
     | 'providerName'
-    | 'providerUrl'
-    | 'supportedRegions'
+    | 'repositoryAnchorId'
+    | 'syncIntervalSeconds'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly supplyingProvider: $SingleLinkAccessor<FareOffer>;
+    readonly offers: FareOffer.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +89,33 @@ export namespace FareProvider {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProviderDid'
+     */
+    readonly providerDid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ProviderName'
      */
     readonly providerName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProviderUrl'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly providerUrl: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SupportedRegions'
+     *   display name: 'SyncIntervalSeconds'
      */
-    readonly supportedRegions: $PropType['string'] | undefined;
+    readonly syncIntervalSeconds: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface FareProvider extends $ObjectTypeDefinition {
     strictProps: FareProvider.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FareProvider';
-    description: 'A registered fare data source that supplies flight offer records to the aggregation system.';
+    description: 'A registered fare data provider (airline, OTA, or aggregator) that supplies fare offers to the system.';
     displayName: 'Fare Provider';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface FareProvider extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      supplyingProvider: $ObjectMetadata.Link<FareOffer, false>;
+      offers: $ObjectMetadata.Link<FareOffer, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +230,33 @@ export interface FareProvider extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProviderDid'
+       */
+      providerDid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ProviderName'
        */
       providerName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProviderUrl'
+       *   display name: 'RepositoryAnchorId'
        */
-      providerUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SupportedRegions'
+       *   display name: 'SyncIntervalSeconds'
        */
-      supportedRegions: $PropertyDef<'string', 'nullable', 'single'>;
+      syncIntervalSeconds: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
