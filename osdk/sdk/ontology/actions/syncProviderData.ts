@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace syncProviderData {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,23 +59,35 @@ export namespace syncProviderData {
       nullable: true;
       type: 'timestamp';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    providerDid: {
+      displayName: 'ProviderDid';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     providerName: {
       displayName: 'ProviderName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    providerUrl: {
-      displayName: 'ProviderUrl';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    supportedRegions: {
-      displayName: 'SupportedRegions';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    syncIntervalSeconds: {
+      displayName: 'SyncIntervalSeconds';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +104,11 @@ export namespace syncProviderData {
   };
 
   /**
-   * Trigger a data synchronization from the provider, updating the lastSyncedAt timestamp and ingesting new fare offers.
+   * Triggers a data synchronization from the registered fare provider, updating the lastSyncedAt timestamp.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -103,11 +123,15 @@ export namespace syncProviderData {
 
     readonly lastSyncedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly providerDid: ActionParam.PrimitiveType<'string'>;
+
     readonly providerName: ActionParam.PrimitiveType<'string'>;
 
-    readonly providerUrl: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly supportedRegions?: ActionParam.PrimitiveType<'string'> | null;
+    readonly syncIntervalSeconds?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace syncProviderData {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Trigger a data synchronization from the provider, updating the lastSyncedAt timestamp and ingesting new fare offers.
+     * Triggers a data synchronization from the registered fare provider, updating the lastSyncedAt timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: syncProviderData.Params,
@@ -132,12 +156,13 @@ export namespace syncProviderData {
 }
 
 /**
- * Trigger a data synchronization from the provider, updating the lastSyncedAt timestamp and ingesting new fare offers.
+ * Triggers a data synchronization from the registered fare provider, updating the lastSyncedAt timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
@@ -145,16 +170,18 @@ export namespace syncProviderData {
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} isActive
  * @param {ActionParam.PrimitiveType<"timestamp">} [lastSyncedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} providerDid
  * @param {ActionParam.PrimitiveType<"string">} providerName
- * @param {ActionParam.PrimitiveType<"string">} providerUrl
- * @param {ActionParam.PrimitiveType<"string">} [supportedRegions]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} [syncIntervalSeconds]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface syncProviderData extends ActionDefinition<syncProviderData.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'syncProviderData';
-    description: 'Trigger a data synchronization from the provider, updating the lastSyncedAt timestamp and ingesting new fare offers.';
+    description: 'Triggers a data synchronization from the registered fare provider, updating the lastSyncedAt timestamp.';
     displayName: 'Sync Provider Data';
     modifiedEntities: {
       FareProvider: {

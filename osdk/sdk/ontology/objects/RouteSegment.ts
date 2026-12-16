@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { FareOffer } from './FareOffer.js';
-import type { RouteWatch } from './RouteWatch.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,44 +17,58 @@ import type {
 
 export namespace RouteSegment {
   export type PropertyKeys =
-    | 'averageCurrency'
-    | 'averageFare'
+    | 'arrivalTime'
+    | 'canonicalTargetId'
+    | 'carrierCode'
     | 'createdAt'
+    | 'departureTime'
     | 'destinationCode'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPopular'
+    | 'isDirect'
+    | 'ontologyVerificationState'
     | 'originCode'
-    | 'routeName'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly fareOffers: FareOffer.ObjectSet;
-    readonly watchingWatches: $SingleLinkAccessor<RouteWatch>;
+    readonly offer: $SingleLinkAccessor<FareOffer>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AverageCurrency'
+     *   display name: 'ArrivalTime'
      */
-    readonly averageCurrency: $PropType['string'] | undefined;
+    readonly arrivalTime: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AverageFare'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly averageFare: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CarrierCode'
+     */
+    readonly carrierCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DepartureTime'
+     */
+    readonly departureTime: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -89,9 +102,15 @@ export namespace RouteSegment {
     /**
      *   property status: active
      *
-     *   display name: 'IsPopular'
+     *   display name: 'IsDirect'
      */
-    readonly isPopular: $PropType['boolean'] | undefined;
+    readonly isDirect: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,9 +120,9 @@ export namespace RouteSegment {
     /**
      *   property status: active
      *
-     *   display name: 'RouteName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly routeName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +165,7 @@ export interface RouteSegment extends $ObjectTypeDefinition {
     strictProps: RouteSegment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RouteSegment';
-    description: 'A canonical route definition connecting an origin and destination airport, used to normalize and deduplicate fare offers across providers.';
+    description: 'An individual leg of a multi-segment flight itinerary, connecting origin and destination airports.';
     displayName: 'Route Segment';
     icon: {
       type: 'blueprint';
@@ -155,14 +174,13 @@ export interface RouteSegment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      fareOffers: $ObjectMetadata.Link<FareOffer, true>;
-      watchingWatches: $ObjectMetadata.Link<RouteWatch, false>;
+      offer: $ObjectMetadata.Link<FareOffer, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,21 +189,33 @@ export interface RouteSegment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AverageCurrency'
+       *   display name: 'ArrivalTime'
        */
-      averageCurrency: $PropertyDef<'string', 'nullable', 'single'>;
+      arrivalTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AverageFare'
+       *   display name: 'CanonicalTargetId'
        */
-      averageFare: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CarrierCode'
+       */
+      carrierCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DepartureTime'
+       */
+      departureTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,9 +249,15 @@ export interface RouteSegment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPopular'
+       *   display name: 'IsDirect'
        */
-      isPopular: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isDirect: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,9 +267,9 @@ export interface RouteSegment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RouteName'
+       *   display name: 'RepositoryAnchorId'
        */
-      routeName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

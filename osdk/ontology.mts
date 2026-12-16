@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-flight-offer under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,22 +128,52 @@ export const objFareOffer = defineObject({
   apiName: "FareOffer",
   displayName: "Fare Offer",
   pluralDisplayName: "Fare Offers",
-  description: "A single flight fare offer observed from a provider, representing public open-data pricing for a specific route and date.",
+  description: "A single flight fare offer observed from a provider, representing a priced itinerary for a specific route and date.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    providerId: str(),
     originCode: str(),
     destinationCode: str(),
-    providerName: str(),
-    fareAmount: dbl(),
-    fareCurrency: str(),
     departureDate: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    fareAmount: dbl(),
+    currencyCode: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objFareProvider = defineObject({
+  apiName: "FareProvider",
+  displayName: "Fare Provider",
+  pluralDisplayName: "Fare Providers",
+  description: "A registered fare data provider (airline, OTA, or aggregator) that supplies fare offers to the system.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    providerDid: str(),
+    providerName: str(),
+    isActive: bool(),
+    lastSyncedAt: ts(),
+    syncIntervalSeconds: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -121,10 +195,13 @@ export const objRouteWatch = defineObject({
     targetDate: ts(),
     priceThreshold: dbl(),
     thresholdCurrency: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -134,45 +211,25 @@ export const objPriceAlert = defineObject({
   apiName: "PriceAlert",
   displayName: "Price Alert",
   pluralDisplayName: "Price Alerts",
-  description: "An alert record generated when the cheapest observed fare for a watched route crosses the configured price threshold.",
+  description: "An alert record emitted when a fare offer crosses a route watch's price threshold.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    watchId: str(),
+    offerId: str(),
     alertedAt: ts(),
-    triggeredFareAmount: dbl(),
-    triggeredCurrency: str(),
-    isBelowThreshold: bool(),
-    providerName: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objFareProvider = defineObject({
-  apiName: "FareProvider",
-  displayName: "Fare Provider",
-  pluralDisplayName: "Fare Providers",
-  description: "A registered fare data source that supplies flight offer records to the aggregation system.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    providerName: str(),
-    providerUrl: str(),
-    isActive: bool(),
-    lastSyncedAt: ts(),
-    supportedRegions: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    fareAmount: dbl(),
+    thresholdDelta: dbl(),
+    isAcknowledged: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -182,7 +239,7 @@ export const objRouteSegment = defineObject({
   apiName: "RouteSegment",
   displayName: "Route Segment",
   pluralDisplayName: "Route Segments",
-  description: "A canonical route definition connecting an origin and destination airport, used to normalize and deduplicate fare offers across providers.",
+  description: "An individual leg of a multi-segment flight itinerary, connecting origin and destination airports.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -190,14 +247,17 @@ export const objRouteSegment = defineObject({
     entityId: str(),
     originCode: str(),
     destinationCode: str(),
-    routeName: str(),
-    isPopular: bool(),
-    averageFare: dbl(),
-    averageCurrency: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    carrierCode: str(),
+    departureTime: ts(),
+    arrivalTime: ts(),
+    isDirect: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -207,151 +267,220 @@ export const objWatchSubscription = defineObject({
   apiName: "WatchSubscription",
   displayName: "Watch Subscription",
   pluralDisplayName: "Watch Subscriptions",
-  description: "A subscription envelope that groups multiple route watches under a single watcher identity, enabling batch management and notification routing.",
+  description: "A subscription record linking a watcher's DID to one or more active route watches, managing notification preferences.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    watcherDid: str(),
-    subscriptionName: str(),
-    isActive: bool(),
+    subscriberDid: str(),
     notificationChannel: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isActive: bool(),
+    subscribedAt: ts(),
+    maxWatches: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkHasFareOffer = defineLink({
-  apiName: "hasFareOffer",
+export const linkProviderOffers = defineLink({
+  apiName: "providerOffers",
   one: {
-    object: objRouteSegment,
+    object: objFareProvider,
     metadata: {
-      apiName: "fareOffers",
-      displayName: "fareOffers",
-      pluralDisplayName: "fareOffers",
+      apiName: "offers",
+      displayName: "offers",
+      pluralDisplayName: "offers",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objFareOffer,
     metadata: {
-      apiName: "routeSegment",
-      displayName: "routeSegment",
-      pluralDisplayName: "routeSegment",
+      apiName: "provider",
+      displayName: "provider",
+      pluralDisplayName: "provider",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkMonitorsRoute = defineLink({
-  apiName: "monitorsRoute",
+export const linkWatchTriggersAlert = defineLink({
+  apiName: "watchTriggersAlert",
   one: {
     object: objRouteWatch,
     metadata: {
-      apiName: "watchedRoutes",
-      displayName: "watchedRoutes",
-      pluralDisplayName: "watchedRoutes",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objRouteSegment,
-    metadata: {
-      apiName: "watchingWatches",
-      displayName: "watchingWatches",
-      pluralDisplayName: "watchingWatches",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkTriggersAlert = defineLink({
-  apiName: "triggersAlert",
-  one: {
-    object: objRouteWatch,
-    metadata: {
-      apiName: "generatedAlerts",
-      displayName: "generatedAlerts",
-      pluralDisplayName: "generatedAlerts",
+      apiName: "alerts",
+      displayName: "alerts",
+      pluralDisplayName: "alerts",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objPriceAlert,
     metadata: {
-      apiName: "triggeringWatch",
-      displayName: "triggeringWatch",
-      pluralDisplayName: "triggeringWatch",
+      apiName: "watch",
+      displayName: "watch",
+      pluralDisplayName: "watch",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSuppliesFrom = defineLink({
-  apiName: "suppliesFrom",
+export const linkOfferContainsSegment = defineLink({
+  apiName: "offerContainsSegment",
   one: {
     object: objFareOffer,
     metadata: {
-      apiName: "providedOffers",
-      displayName: "providedOffers",
-      pluralDisplayName: "providedOffers",
+      apiName: "segments",
+      displayName: "segments",
+      pluralDisplayName: "segments",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objFareProvider,
+    object: objRouteSegment,
     metadata: {
-      apiName: "supplyingProvider",
-      displayName: "supplyingProvider",
-      pluralDisplayName: "supplyingProvider",
+      apiName: "offer",
+      displayName: "offer",
+      pluralDisplayName: "offer",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkContainsWatch = defineLink({
-  apiName: "containsWatch",
+export const linkSubscriptionManagesWatch = defineLink({
+  apiName: "subscriptionManagesWatch",
   one: {
     object: objWatchSubscription,
     metadata: {
-      apiName: "containedWatches",
-      displayName: "containedWatches",
-      pluralDisplayName: "containedWatches",
+      apiName: "watches",
+      displayName: "watches",
+      pluralDisplayName: "watches",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objRouteWatch,
     metadata: {
-      apiName: "parentSubscription",
-      displayName: "parentSubscription",
-      pluralDisplayName: "parentSubscription",
+      apiName: "subscription",
+      displayName: "subscription",
+      pluralDisplayName: "subscription",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkWatchMatchesOffer = defineLink({
+  apiName: "watchMatchesOffer",
+  one: {
+    object: objRouteWatch,
+    metadata: {
+      apiName: "matchingOffers",
+      displayName: "matchingOffers",
+      pluralDisplayName: "matchingOffers",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFareOffer,
+    metadata: {
+      apiName: "watch",
+      displayName: "watch",
+      pluralDisplayName: "watch",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "flightOfferToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "flightOfferGovernedRecords",
+      displayName: "flightOfferGovernedRecords",
+      pluralDisplayName: "flightOfferGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFareOffer,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "flightOfferToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "flightOfferDomainItems",
+      displayName: "flightOfferDomainItems",
+      pluralDisplayName: "flightOfferDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFareOffer,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRecordFareOffer = defineCreateObjectAction({
   objectType: objFareOffer,
   apiName: "record-fare-offer",
   displayName: "Record Fare Offer",
-  description: "Ingest a new fare offer record from a provider observation, validating origin/destination codes and fare amount bounds.",
+  description: "Records a new fare offer observed from a provider, validating the route codes and fare amount against the provider's registration.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
+    providerId: reqStr(),
     originCode: reqStr(),
     destinationCode: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRegisterFareProvider = defineCreateObjectAction({
+  objectType: objFareProvider,
+  apiName: "register-fare-provider",
+  displayName: "Register Fare Provider",
+  description: "Registers a new fare provider with a DID, initial sync interval, and activation status.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    providerDid: reqStr(),
     providerName: reqStr(),
+    isActive: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -364,26 +493,7 @@ export const actionCreateRouteWatch = defineCreateObjectAction({
   objectType: objRouteWatch,
   apiName: "create-route-watch",
   displayName: "Create Route Watch",
-  description: "Create a new DID-keyed route watch with origin, destination, target date, and price threshold for fare monitoring.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    watcherDid: reqStr(),
-    originCode: reqStr(),
-    destinationCode: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionDeactivateWatch = defineCreateObjectAction({
-  objectType: objRouteWatch,
-  apiName: "deactivate-watch",
-  displayName: "Deactivate Watch",
-  description: "Set the isActive flag to false on a route watch, stopping further alert generation for that subscription.",
+  description: "Creates a new DID-keyed route watch with origin, destination, target date, and price threshold.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -402,13 +512,13 @@ export const actionEmitPriceAlert = defineCreateObjectAction({
   objectType: objPriceAlert,
   apiName: "emit-price-alert",
   displayName: "Emit Price Alert",
-  description: "Generate a price alert when the cheapest observed fare for a watched route crosses the configured threshold.",
+  description: "Emits a price alert when a fare offer crosses a route watch's configured price threshold.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
+    watchId: reqStr(),
+    offerId: reqStr(),
     alertedAt: reqTs(),
-    triggeredFareAmount: reqDbl(),
-    triggeredCurrency: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -417,17 +527,17 @@ export const actionEmitPriceAlert = defineCreateObjectAction({
   },
 });
 
-export const actionRegisterFareProvider = defineCreateObjectAction({
-  objectType: objFareProvider,
-  apiName: "register-fare-provider",
-  displayName: "Register Fare Provider",
-  description: "Register a new fare data provider with endpoint URL, supported regions, and initial active status.",
+export const actionDeactivateWatch = defineCreateObjectAction({
+  objectType: objRouteWatch,
+  apiName: "deactivate-watch",
+  displayName: "Deactivate Watch",
+  description: "Deactivates an active route watch, preventing further price alerts from being emitted.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    providerName: reqStr(),
-    providerUrl: reqStr(),
-    isActive: reqBool(),
+    watcherDid: reqStr(),
+    originCode: reqStr(),
+    destinationCode: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -440,12 +550,12 @@ export const actionSyncProviderData = defineCreateObjectAction({
   objectType: objFareProvider,
   apiName: "sync-provider-data",
   displayName: "Sync Provider Data",
-  description: "Trigger a data synchronization from the provider, updating the lastSyncedAt timestamp and ingesting new fare offers.",
+  description: "Triggers a data synchronization from the registered fare provider, updating the lastSyncedAt timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
+    providerDid: reqStr(),
     providerName: reqStr(),
-    providerUrl: reqStr(),
     isActive: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),

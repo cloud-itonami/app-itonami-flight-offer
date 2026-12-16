@@ -14,6 +14,8 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   FareOffer,
   FareProvider,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   PriceAlert,
   RouteSegment,
   RouteWatch,

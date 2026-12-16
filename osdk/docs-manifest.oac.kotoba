@@ -1,0 +1,42 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-flight-offer
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.flightoffer.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-flight-offer")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 5)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 4214)
+    (:md/sha256 "5313f88e959b51c5233ce755679a96b41d9133e302c72b05ac28b98ee323a334"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MIGRATION-TODO.md")
+    (:md/role :doc)
+    (:md/bytes 2110)
+    (:md/sha256 "449ed5e61e1800727659309e91c6878dcb44a08a29b33ce7686bf72f15f2730d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 8634)
+    (:md/sha256 "fdabcff76517c777a00381fa187ae470ec474150aa7635ad55ca1bbd96530272"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/adr/0001-kotoba-is-the-substrate-of-record.md")
+    (:md/role :adr)
+    (:md/bytes 5106)
+    (:md/sha256 "83c6f702af3faebcf06952a7fd85b28883bb92d95902fcf7ffd130665cab3071"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 13094)
+    (:md/sha256 "b3df87e03b0578111e04f93fa4342bf98a4e911e4884c79f3c09a51653778dd1"))
+
+)

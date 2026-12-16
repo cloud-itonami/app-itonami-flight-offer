@@ -1,8 +1,11 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RouteSegment } from './RouteSegment.js';
 import type { FareProvider } from './FareProvider.js';
+import type { RouteSegment } from './RouteSegment.js';
+import type { RouteWatch } from './RouteWatch.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,32 +21,50 @@ import type {
 
 export namespace FareOffer {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'currencyCode'
     | 'departureDate'
     | 'destinationCode'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'fareAmount'
-    | 'fareCurrency'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'originCode'
-    | 'providerName'
+    | 'providerId'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly providedOffers: FareProvider.ObjectSet;
-    readonly routeSegment: $SingleLinkAccessor<RouteSegment>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly provider: $SingleLinkAccessor<FareProvider>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly segments: RouteSegment.ObjectSet;
+    readonly watch: $SingleLinkAccessor<RouteWatch>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CurrencyCode'
+     */
+    readonly currencyCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,15 +104,15 @@ export namespace FareOffer {
     /**
      *   property status: active
      *
-     *   display name: 'FareCurrency'
-     */
-    readonly fareCurrency: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,9 +122,15 @@ export namespace FareOffer {
     /**
      *   property status: active
      *
-     *   display name: 'ProviderName'
+     *   display name: 'ProviderId'
      */
-    readonly providerName: $PropType['string'] | undefined;
+    readonly providerId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +173,7 @@ export interface FareOffer extends $ObjectTypeDefinition {
     strictProps: FareOffer.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FareOffer';
-    description: 'A single flight fare offer observed from a provider, representing public open-data pricing for a specific route and date.';
+    description: 'A single flight fare offer observed from a provider, representing a priced itinerary for a specific route and date.';
     displayName: 'Fare Offer';
     icon: {
       type: 'blueprint';
@@ -155,14 +182,17 @@ export interface FareOffer extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      providedOffers: $ObjectMetadata.Link<FareProvider, true>;
-      routeSegment: $ObjectMetadata.Link<RouteSegment, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      provider: $ObjectMetadata.Link<FareProvider, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      segments: $ObjectMetadata.Link<RouteSegment, true>;
+      watch: $ObjectMetadata.Link<RouteWatch, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,9 +201,21 @@ export interface FareOffer extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CurrencyCode'
+       */
+      currencyCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,15 +255,15 @@ export interface FareOffer extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FareCurrency'
-       */
-      fareCurrency: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,9 +273,15 @@ export interface FareOffer extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProviderName'
+       *   display name: 'ProviderId'
        */
-      providerName: $PropertyDef<'string', 'nullable', 'single'>;
+      providerId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

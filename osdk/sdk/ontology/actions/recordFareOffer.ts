@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordFareOffer {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    currencyCode: {
+      displayName: 'CurrencyCode';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     departureDate: {
       displayName: 'DepartureDate';
@@ -53,16 +65,16 @@ export namespace recordFareOffer {
       nullable: true;
       type: 'double';
     };
-    fareCurrency: {
-      displayName: 'FareCurrency';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     originCode: {
@@ -71,10 +83,16 @@ export namespace recordFareOffer {
       nullable: false;
       type: 'string';
     };
-    providerName: {
-      displayName: 'ProviderName';
+    providerId: {
+      displayName: 'ProviderId';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,10 +110,14 @@ export namespace recordFareOffer {
   };
 
   /**
-   * Ingest a new fare offer record from a provider observation, validating origin/destination codes and fare amount bounds.
+   * Records a new fare offer observed from a provider, validating the route codes and fare amount against the provider's registration.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly currencyCode?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly departureDate?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,13 +131,15 @@ export namespace recordFareOffer {
 
     readonly fareAmount?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly fareCurrency?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly originCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly providerName: ActionParam.PrimitiveType<'string'>;
+    readonly providerId: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace recordFareOffer {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Ingest a new fare offer record from a provider observation, validating origin/destination codes and fare amount bounds.
+     * Records a new fare offer observed from a provider, validating the route codes and fare amount against the provider's registration.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordFareOffer.Params,
@@ -140,30 +164,33 @@ export namespace recordFareOffer {
 }
 
 /**
- * Ingest a new fare offer record from a provider observation, validating origin/destination codes and fare amount bounds.
+ * Records a new fare offer observed from a provider, validating the route codes and fare amount against the provider's registration.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} [currencyCode]
  * @param {ActionParam.PrimitiveType<"timestamp">} [departureDate]
  * @param {ActionParam.PrimitiveType<"string">} destinationCode
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"double">} [fareAmount]
- * @param {ActionParam.PrimitiveType<"string">} [fareCurrency]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} originCode
- * @param {ActionParam.PrimitiveType<"string">} providerName
+ * @param {ActionParam.PrimitiveType<"string">} providerId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordFareOffer extends ActionDefinition<recordFareOffer.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordFareOffer';
-    description: 'Ingest a new fare offer record from a provider observation, validating origin/destination codes and fare amount bounds.';
+    description: "Records a new fare offer observed from a provider, validating the route codes and fare amount against the provider's registration.";
     displayName: 'Record Fare Offer';
     modifiedEntities: {
       FareOffer: {
