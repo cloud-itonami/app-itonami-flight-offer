@@ -1,0 +1,20 @@
+{
+  "schema": "itonami-repo-ontology-classification.v1",
+  "repo": "cloud-itonami/app-itonami-flight-offer",
+  "category": "product",
+  "status": "hypothesis",
+  "operation": "keep",
+  "reason": "fleet-product",
+  "deterministic": false,
+  "codebookSha256": null,
+  "codebookNodes": [],
+  "itonamiClassRefs": [],
+  "canonicalClassRef": null,
+  "governanceCore": {
+    "repo": "com-junkawasaki/west-manifest",
+    "commit": "a209aca57a39cbeaf34c75a5363b994eaca6c842",
+    "interface": "gov/DomainGovernedArtifact"
+  },
+  "recordSha256": "3fc944f3907e378c3446f0e9c38b667d7c5c56db52487e5fd56e4c3f5e35b20b",
+  "authority": "assessment-only"
+}
